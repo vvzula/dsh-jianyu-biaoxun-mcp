@@ -25,6 +25,9 @@ window.__ModuleLoader__.load({
     /** Dictionary namespace owned by this client module. */
     const NS = 'jianyuMcp'
 
+    /** Where a user without a key goes to get one. */
+    const OPEN_PLATFORM_URL = 'https://www.jianyu360.cn/swordfish/page_big_pc/ai/landing'
+
     const zh = {
       tab: '剑鱼标讯',
       title: '连接剑鱼标讯',
@@ -34,7 +37,8 @@ window.__ModuleLoader__.load({
       token: '剑鱼密钥',
       tokenPlaceholder: '粘贴你的剑鱼密钥',
       tokenConfigured: '密钥已保存，为了安全不再显示原文。留空表示不修改。',
-      tokenMissing: '还没有填密钥。密钥在剑鱼开放平台申请，填好后点保存。',
+      tokenMissing: '还没有填密钥。密钥在剑鱼 AI 开放平台开通后获取，填好点保存。',
+      openPlatform: '去剑鱼 AI 开放平台开通 →',
       save: '保存',
       saving: '保存中…',
       clearToken: '删除已保存的密钥',
@@ -58,7 +62,8 @@ window.__ModuleLoader__.load({
       token: 'Jianyu key',
       tokenPlaceholder: 'Paste your Jianyu key',
       tokenConfigured: 'A key is saved and will not be shown again. Leave blank to keep it.',
-      tokenMissing: 'No key yet. Get one from the Jianyu open platform, paste it here and save.',
+      tokenMissing: 'No key yet. Get one from the Jianyu AI open platform, paste it here and save.',
+      openPlatform: 'Open the Jianyu AI open platform to get a key →',
       save: 'Save',
       saving: 'Saving…',
       clearToken: 'Remove saved key',
@@ -308,6 +313,14 @@ window.__ModuleLoader__.load({
                 onChange: (event) => { setTokenDraft(event.target.value) },
               }),
             }),
+            h('p', { style: mutedStyle },
+              h('a', {
+                href: OPEN_PLATFORM_URL,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                style: { color: 'inherit', textDecoration: 'underline' },
+              }, tr('openPlatform')),
+            ),
             h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' } },
               h('button', {
                 type: 'button',
