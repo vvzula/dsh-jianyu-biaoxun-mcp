@@ -74,7 +74,7 @@
 dsh plugin --profile <profile> add github:vvzula/dsh-jianyu-biaoxun-mcp
 ```
 
-或者直接从 npm 装（已发布 `0.2.1`）：
+或者直接从 npm 装（每次安装都自动取最新版）：
 
 ```sh
 dsh plugin --profile <profile> add dsh-jianyu-biaoxun-mcp
