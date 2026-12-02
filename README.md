@@ -29,7 +29,7 @@
 ## 三步用起来
 
 1. **装插件**：在 DSH 的插件里安装「剑鱼标讯」，或按下面的命令装（需 DSH 0.2.2 及以上）。
-2. **填密钥**：打开 **设置 → 内置插件 → 剑鱼标讯**，把[剑鱼 AI 开放平台](https://www.jianyu360.cn/swordfish/page_big_pc/ai/landing)开通后给你的密钥粘进去，点保存。地址不用改，默认就指向剑鱼。
+2. **填密钥**：打开 **设置 → 剑鱼标讯**（在左栏「引擎」分组里，和「Agent 预设」并排），把[剑鱼 AI 开放平台](https://www.jianyu360.cn/swordfish/page_big_pc/ai/landing)开通后给你的密钥粘进去，点保存。地址不用改，默认就指向剑鱼。
    还没有密钥？先到 [剑鱼 AI 开放平台](https://www.jianyu360.cn/swordfish/page_big_pc/ai/landing) 一键开通。设置页里也有同样的入口链接。
 3. **直接问**：回到对话框，用你自己的说法问就行，不用记命令。
 

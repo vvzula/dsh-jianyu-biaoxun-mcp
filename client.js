@@ -3,7 +3,7 @@
  *
  * Contributes one tab to Settings → 内置插件 (`settings.plugins.tab`) that
  * edits the two volatile fields of the `jianyu-biaoxun-mcp` profile entry:
- * the service URL and the Jianyu API key. Values live in the shared Host
+ * the service URL and the Bearer token. Values live in the shared Host
  * settings document: `configForms.get(entryId)` supplies a revisioned
  * snapshot, and the Host validates and persists writes made through
  * `mutate`/`unset`. A successful write updates the running plugin in place,
@@ -12,10 +12,10 @@
  * The tab exists only while the Host serves that entry, so disabling the
  * plugin removes it automatically.
  *
- * @module dsh-jianyu-biaoxun-mcp/client
+ * @module @local/jianyu-biaoxun-mcp/client
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-jianyu-biaoxun-mcp',
+  id: '@local/jianyu-biaoxun-mcp',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -343,15 +343,33 @@ window.__ModuleLoader__.load({
           )
         }
 
-        // The tab follows the Host namespace, so it disappears when the plugin
-        // is disabled or removed, just like the managed MCP tools.
-        ctx.effect(() => ctx.configForms.whileServed([ENTRY], () => ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-          name: 'settings.plugins.tab',
-          id: ENTRY,
-          order: 20,
-          label: () => t('tab'),
-          locale: NS,
-        }, JianyuSettingsPage))), 'jianyu-biaoxun-mcp: settings tab')
+        // Both entries follow the Host namespace, so they disappear when the
+        // plugin is disabled or removed, just like the managed MCP tools.
+        //
+        // The tab keeps the native Plugins section complete; the section gives
+        // the plugin a settings entry of its own in the settings rail, which is
+        // the only way a third-party plugin can be listed beside the host's
+        // other service pages (the settings shell decides what the rail shows).
+        ctx.effect(() => ctx.configForms.whileServed([ENTRY], () => {
+          const tab = ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
+            name: 'settings.plugins.tab',
+            id: ENTRY,
+            order: 20,
+            label: () => t('tab'),
+            locale: NS,
+          }, JianyuSettingsPage))
+          const section = ctx.slots.inject('settings.section', () => ctx.slots.register({
+            name: 'settings.section',
+            id: 'jianyu-biaoxun',
+            order: 60,
+            label: () => t('tab'),
+            locale: NS,
+          }, JianyuSettingsPage))
+          return () => {
+            tab()
+            section()
+          }
+        }), 'jianyu-biaoxun-mcp: settings entries')
       },
     }
   },
