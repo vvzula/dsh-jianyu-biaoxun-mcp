@@ -12,10 +12,10 @@
  * The tab exists only while the Host serves that entry, so disabling the
  * plugin removes it automatically.
  *
- * @module @local/jianyu-biaoxun-mcp/client
+ * @module dsh-jianyu-biaoxun-mcp/client
  */
 window.__ModuleLoader__.load({
-  id: '@local/jianyu-biaoxun-mcp',
+  id: 'dsh-jianyu-biaoxun-mcp',
   factory(require) {
     const React = require('react')
     const h = React.createElement
